@@ -4,5 +4,5 @@ Bioinformatics Lab
 This repo is for my UCSD bioinformatics class. 
 
 ## Class reports
-- [Class 4: Data Analysis with R](Class04.html)
+- [Class 4: Data Analysis with R](Class04.pdf)
 - [Class 11: AlphaFold](Class11_AlphaFold.md)
