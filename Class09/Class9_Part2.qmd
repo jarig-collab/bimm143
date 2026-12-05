@@ -1,6 +1,6 @@
 ---
 title: "Class 9: Comparative Structural Analysis"
-format: pdf
+format: gfm
 editor: visual
 author: "Joaquin Jalova Arig"
 toc: TRUE
@@ -69,6 +69,7 @@ view.pdbs(pdbs)
 pc.xray <- pca(pdbs)
 plot(pc.xray)
 ```
+
 ```{r}
 plot(pc.xray, pc.axes = c(1,2))
 ```
@@ -78,4 +79,4 @@ plot(pc.xray, pc.axes = c(1,2))
 pc1 <- mktrj(pc.xray, pc=1, file="pc_1.pdb")
 ```
 
-We can view this trajectory in Mol* 
+We can view this trajectory in Mol\*
