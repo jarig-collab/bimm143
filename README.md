@@ -4,8 +4,22 @@ Bioinformatics Lab
 This repo is for my UCSD bioinformatics class. 
 
 ## Class reports
+- [Class 1:
+- [Class 2:
+- [Class 3:
 - [Class 4: Data Analysis with R](Class04/Class04.html)
 - [Class 5: Data Visualization with ggplot](Class05/Class05.html)
 - [Class 6: Writing your own R functions](Class06+08/Class06HW/Class06.html)
 - [Class 7: Intro to Machine Learning](Class07/Class07.html)
+- [Class 8: Machine Learning Mini Project](Class06%20+%2008/Class08/Class08.md)
+- [Class 9:
+- [Class 10:
 - [Class 11: AlphaFold](Class11_AlphaFold.md)
+- [Class 12:
+- [Class 13:
+- [Class 14:
+- [Class 15:
+- [Class 16:
+- [Class 17:
+- [Class 18:
+- [Find a Gene Project, Part 1:
