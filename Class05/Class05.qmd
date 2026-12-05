@@ -1,7 +1,7 @@
 ---
 title: "Class05: Data Viz with ggplot"
 author: "Joaquin (TSN: 200044033)"
-format: pdf
+format: gfm
 editor: visual
 toc: true
 ---
@@ -24,8 +24,7 @@ A base R plot:
 plot(cars)
 ```
 
-Now for **ggplot2**.
-Before I can use ggplot2, I need to install it on my computer. To do this, we can use the function `install.packages("ggplot2")` 
+Now for **ggplot2**. Before I can use ggplot2, I need to install it on my computer. To do this, we can use the function `install.packages("ggplot2")`
 
 > **N.B.** We never run an `install.packages()` in our quarto doc (we run it in our R console) as it would re-install the package every time I render my document.
 
@@ -74,7 +73,7 @@ ggplot(cars) +
 
 ## Gene Expression Plot
 
-First we will read some expression data for the effects of GLP-1 drug 
+First we will read some expression data for the effects of GLP-1 drug
 
 ```{r}
 url <- "https://bioboot.github.io/bimm143_S20/class-material/up_down_expression.txt"
@@ -92,7 +91,7 @@ ggplot(genes) +
 
 > Q. Use the table() function on the State column of this data.frame to find out how many ‘up’ regulated genes there are. What is your answer?
 
-> Q. Using your values above and 2 significant figures. What fraction of total genes is up-regulated in this dataset? 
+> Q. Using your values above and 2 significant figures. What fraction of total genes is up-regulated in this dataset?
 
 ```{r}
 nrow(genes)
@@ -168,7 +167,7 @@ ggplot(gapminder) +
   theme_bw()
 ```
 
-One useful layer we can add to explore big datasets like this is called "facetting" 
+One useful layer we can add to explore big datasets like this is called "facetting"
 
 ```{r}
 ggplot(gapminder) +
