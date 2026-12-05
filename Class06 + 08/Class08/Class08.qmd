@@ -1,7 +1,7 @@
 ---
 title: "Class08_MiniProj"
 author: Joaquin Jalova Arig
-format: pdf
+format: gfm
 editor: visual
 toc: TRUE
 ---
@@ -27,6 +27,7 @@ head(wisc.df, 4)
 ```
 
 Save the expert "diagnosis" for use later when we have our results from PCA, etc. and remove this column from the data we actually use for our analysis
+
 ```{r}
 # Create diagnosis vector for later
 diagnosis <- wisc.df$diagnosis
@@ -48,6 +49,7 @@ Explore the data you created before (wisc.data and diagnosis) to answer the foll
 ```{r}
 nrow(wisc.data)
 ```
+
 > **Q2.** How many of the observations have a malignant diagnosis?
 
 ```{r}
@@ -55,11 +57,12 @@ sum(wisc.df$diagnosis == "M")
 table(wisc.df$diagnosis)
 ```
 
-> **Q3.** How many variables/features in the data are suffixed with _mean?
+> **Q3.** How many variables/features in the data are suffixed with \_mean?
 
 ```{r}
 colnames(wisc.data)
 ```
+
 ```{r}
 length(grep("_mean", colnames(wisc.data)))
 ```
@@ -75,6 +78,7 @@ Check the mean and standard deviation of the features (i.e. columns) of the wisc
 colMeans(wisc.data)
 apply(wisc.data,2,sd)
 ```
+
 ```{r}
 # Perform PCA on wisc.data by completing the following code
 wisc.pr <- prcomp(wisc.data, scale = T)
@@ -87,15 +91,15 @@ summary(wisc.pr)
 
 > **Q4.** From your results, what proportion of the original variance is captured by the first principal component (PC1)?
 
->> A: 0.4427
+> > A: 0.4427
 
 > **Q5.** How many principal components (PCs) are required to describe at least 70% of the original variance in the data?
 
->> A: 3
+> > A: 3
 
 > **Q6.** How many principal components (PCs) are required to describe at least 90% of the original variance in the data?
 
->> A: 7
+> > A: 7
 
 ### Interpreting PCA Results
 
@@ -106,9 +110,10 @@ Create a biplot of the wisc.pr using the `biplot()` function.
 ```{r}
 biplot(wisc.pr)
 ```
+
 > **Q7.** What stands out to you about this plot? Is it easy or difficult to understand? Why?
 
->> A: The byplot shows each data point as numerical values which appear to be concentrated in one area. Since these are numerical values in a plot, this plot is difficult to understand because it's hard to see where the actual data are.
+> > A: The byplot shows each data point as numerical values which appear to be concentrated in one area. Since these are numerical values in a plot, this plot is difficult to understand because it's hard to see where the actual data are.
 
 > **Q8.** Generate a similar plot for principal components 1 and 3. What do you notice about these plots?
 
@@ -119,7 +124,8 @@ ggplot(wisc.pr$x) +
   aes(PC1, PC3, col=diagnosis) +
   geom_point()
 ```
->> A: These plots display a more standard scatter plot of each observation along principal components 1 and 3, and color the points by the diagnosis (available in the diagnosis vector we created earlier). Overall, the plots indicate that principal component 1 is capturing a separation of malignant (turquoise) from benign (red) samples. 
+
+> > A: These plots display a more standard scatter plot of each observation along principal components 1 and 3, and color the points by the diagnosis (available in the diagnosis vector we created earlier). Overall, the plots indicate that principal component 1 is capturing a separation of malignant (turquoise) from benign (red) samples.
 
 ### Variance Explained
 
@@ -130,6 +136,7 @@ A scree plot shows how much variance each PC captures. We typically look for an 
 pr.var <- wisc.pr$sdev^2
 head(pr.var)
 ```
+
 ```{r}
 # Variance explained by each principal component: pve
 pve <- pr.var / sum(pr.var)
@@ -139,15 +146,17 @@ plot(c(1,pve), xlab = "Principal Component",
      ylab = "Proportion of Variance Explained", 
      ylim = c(0, 1), type = "o")
 ```
+
 ```{r}
 # Alternative scree plot of the same data, note data driven y-axis
 barplot(pve, ylab = "Percent of Variance Explained",
      names.arg=paste0("PC",1:length(pve)), las=2, axes = FALSE)
 axis(2, at=pve, labels=round(pve,2)*100 )
 ```
+
 ### Communicating PCA results
 
-> **Q9.** For the first principal component, what is the component of the loading vector (i.e. wisc.pr$rotation[,1]) for the feature concave.points_mean? This tells us how much this original feature contributes to the first PC. Are there any features with larger contributions than this one? 
+> **Q9.** For the first principal component, what is the component of the loading vector (i.e. wisc.pr\$rotation\[,1\]) for the feature concave.points_mean? This tells us how much this original feature contributes to the first PC. Are there any features with larger contributions than this one?
 
 ```{r}
 wisc.pr$rotation["concave.points_mean", 1]
@@ -155,7 +164,7 @@ wisc.pr$rotation["concave.points_mean", 1]
 sort(abs(wisc.pr$rotation[, 1]), decreasing = TRUE)
 ```
 
->> A: The PC1 loading for concave.points_mean is -0.2608538. When all PC1 loadings are sorted by absolute value, concave.points_mean has the largest contribution, so no other feature contributes more to PC1.
+> > A: The PC1 loading for concave.points_mean is -0.2608538. When all PC1 loadings are sorted by absolute value, concave.points_mean has the largest contribution, so no other feature contributes more to PC1.
 
 ## Hierarchical Clustering
 
@@ -207,11 +216,11 @@ table(wisc.hclust.clusters, diagnosis)
 
 ```
 
->**Q11.** [OPTIONAL]: Can you find a better cluster vs diagnoses match by cutting into a different number of clusters between 2 and 6? How do you judge the quality of your result in each case?
+> **Q11.** \[OPTIONAL\]: Can you find a better cluster vs diagnoses match by cutting into a different number of clusters between 2 and 6? How do you judge the quality of your result in each case?
 
 As we discussed in our last class videos there are number of different “methods” we can use to combine points during the hierarchical clustering procedure. These include "single", "complete", "average" and (my favorite) "ward.D2".
 
->**Q12.** Which method gives your favorite results for the same data.dist dataset? Explain your reasoning.
+> **Q12.** Which method gives your favorite results for the same data.dist dataset? Explain your reasoning.
 
 ```{r}
 # Single
@@ -235,7 +244,7 @@ plot(hc.ward.D2, main = "hc.ward.D2", labels = FALSE)
 table(cutree(hc.ward.D2, k = 2), diagnosis)
 ```
 
->> A: "ward.D2" gives the best results for the data set. It clearly classifies malignant and benign into two separate clusters, which is reflected by the dendogram that has two distinct branches.
+> > A: "ward.D2" gives the best results for the data set. It clearly classifies malignant and benign into two separate clusters, which is reflected by the dendogram that has two distinct branches.
 
 ## Combining Methods
 
@@ -252,6 +261,7 @@ wisc.pr.hclust <- hclust(dist(wisc.pr$x[, 1:7]), method = "ward.D2")
 grps <- cutree(wisc.pr.hclust, k=2)
 table(grps)
 ```
+
 ```{r}
 # Cross table to show how many B and M reside in each of my two clusters
 table(grps, diagnosis)
@@ -262,6 +272,7 @@ ggplot(wisc.pr$x) +
   aes(PC1, PC2) +
   geom_point(col=grps)
 ```
+
 ```{r}
 # Cut this hierarchical clustering model into 2 clusters and assign the results to wisc.pr.hclust.clusters.
 
@@ -279,7 +290,7 @@ table(wisc.pr.hclust.clusters, diagnosis)
 
 ```
 
->> A: The PCA-based ward.D2 model separates the diagnoses well. Cluster 1 is mostly malignant (188 M vs. 28 B) and cluster 2 is mostly benign (329 B vs. 24 M)
+> > A: The PCA-based ward.D2 model separates the diagnoses well. Cluster 1 is mostly malignant (188 M vs. 28 B) and cluster 2 is mostly benign (329 B vs. 24 M)
 
 > **Q14.** How well do the hierarchical clustering models you created in the previous sections (i.e. without first doing PCA) do in terms of separating the diagnoses? Again, use the table() function to compare the output of each model (wisc.hclust.clusters and wisc.pr.hclust.clusters) with the vector containing the actual diagnoses.
 
@@ -289,7 +300,7 @@ table(wisc.hclust.clusters, diagnosis)
 
 ```
 
->> A: The hierarchical clustering models we created in the previous sections separate the diagnoses fairly well, but it needs 4 clusters, compared to only 2 clusters in Q13. The two additional clusters aren't too useful, with very small sample sizes.
+> > A: The hierarchical clustering models we created in the previous sections separate the diagnoses fairly well, but it needs 4 clusters, compared to only 2 clusters in Q13. The two additional clusters aren't too useful, with very small sample sizes.
 
 ## Sensitivity / Specificity
 
@@ -297,7 +308,7 @@ table(wisc.hclust.clusters, diagnosis)
 
 **Specificity** relates to a test’s ability to correctly reject healthy patients without a condition. In our example specificity is the proportion of benign (not cancerous) samples in the cluster identified as predominantly benign that are known to be benign. In other words: TN/(TN+FP).
 
-> **Q15.** [OPTIONAL]: Which of your analysis procedures resulted in a clustering model with the best specificity? How about sensitivity?
+> **Q15.** \[OPTIONAL\]: Which of your analysis procedures resulted in a clustering model with the best specificity? How about sensitivity?
 
 ## Prediction
 
@@ -316,9 +327,10 @@ plot(wisc.pr$x[,1:2], col=grps)
 points(npc[,1], npc[,2], col="blue", pch=16, cex=3)
 text(npc[,1], npc[,2], c(1,2), col="white")
 ```
->**Q16.** Which of these new patients should we prioritize for follow up based on your results?
 
->> a: Patient 2, because they have samples that appear malignant
+> **Q16.** Which of these new patients should we prioritize for follow up based on your results?
+
+> > a: Patient 2, because they have samples that appear malignant
 
 ## Summary
 
@@ -340,4 +352,3 @@ Here we use the `sessionInfo()` function to report on our R systems setup at the
 ```{r}
 sessionInfo()
 ```
-
