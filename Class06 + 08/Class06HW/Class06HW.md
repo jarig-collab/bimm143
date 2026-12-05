@@ -93,7 +93,7 @@ plot_bf("1E4Y")
       Note: Accessing on-line PDB file
 
     Warning in get.pdb(file, path = tempdir(), verbose = FALSE):
-    /var/folders/4s/fy20v64j1n56htx7dk2cznkr0000gp/T//RtmpNwa81X/1E4Y.pdb exists.
+    /var/folders/4s/fy20v64j1n56htx7dk2cznkr0000gp/T//RtmpxmnPqP/1E4Y.pdb exists.
     Skipping download
 
 ![](Class06HW_files/figure-commonmark/unnamed-chunk-4-1.png)
@@ -111,7 +111,7 @@ for (id in ids) {
       Note: Accessing on-line PDB file
 
     Warning in get.pdb(file, path = tempdir(), verbose = FALSE):
-    /var/folders/4s/fy20v64j1n56htx7dk2cznkr0000gp/T//RtmpNwa81X/4AKE.pdb exists.
+    /var/folders/4s/fy20v64j1n56htx7dk2cznkr0000gp/T//RtmpxmnPqP/4AKE.pdb exists.
     Skipping download
 
 ![](Class06HW_files/figure-commonmark/unnamed-chunk-4-2.png)
@@ -119,7 +119,7 @@ for (id in ids) {
       Note: Accessing on-line PDB file
 
     Warning in get.pdb(file, path = tempdir(), verbose = FALSE):
-    /var/folders/4s/fy20v64j1n56htx7dk2cznkr0000gp/T//RtmpNwa81X/1AKE.pdb exists.
+    /var/folders/4s/fy20v64j1n56htx7dk2cznkr0000gp/T//RtmpxmnPqP/1AKE.pdb exists.
     Skipping download
 
        PDB has ALT records, taking A only, rm.alt=TRUE
@@ -129,7 +129,7 @@ for (id in ids) {
       Note: Accessing on-line PDB file
 
     Warning in get.pdb(file, path = tempdir(), verbose = FALSE):
-    /var/folders/4s/fy20v64j1n56htx7dk2cznkr0000gp/T//RtmpNwa81X/1E4Y.pdb exists.
+    /var/folders/4s/fy20v64j1n56htx7dk2cznkr0000gp/T//RtmpxmnPqP/1E4Y.pdb exists.
     Skipping download
 
 ![](Class06HW_files/figure-commonmark/unnamed-chunk-4-4.png)
