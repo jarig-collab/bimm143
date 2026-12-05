@@ -1,7 +1,7 @@
 ---
 title: "Class 6: R Functions"
 author: "Joaquin (TSN: 200044033)"
-format: pdf
+format: gfm
 editor: visual
 toc: TRUE
 ---
@@ -264,6 +264,6 @@ At **sequence length 9**, my randomly generated peptides start to look “unique
 
 Increasing the number of amino acids (AA) increases the number of possible AA combinations exponentially: with 20 amino acids, there are 20ⁿ possible peptides of length n. Because the nr database is large but finite, very short peptides have few possible sequences that almost all of them appear somewhere in nr by chance. As peptide length increases, the number of possible sequences quickly exceeds what exists in nr, so longer random peptides are typically not found.
 
-> **Q6.** In 3–6 sentences total and using your Q5 data and the reasoning from Q5b, what do you think this minimum length is and why might it be a bad design choice for the immune system to present very short peptides? [3 pt]
+> **Q6.** In 3–6 sentences total and using your Q5 data and the reasoning from Q5b, what do you think this minimum length is and why might it be a bad design choice for the immune system to present very short peptides? \[3 pt\]
 
 Based on my data in Q5, the minimum length is 9 amino acids, since my 6–8 aa random peptides all had 100% identity and coverage matches in nr, while peptides of 9 aa and longer did not. A very short peptide from a pathogen would almost cerainly appear in an organism's own proteins, and so the immune system would not able to distinguish self from non-self. This would be a bad and dangerous design choice. If T cells responses to these short peptides, it can result in an autoimmune disease (T cells attacking self), or because T cells that recognize self peptides are eliminated during development, there would be no T cells left to recognize the pathogen, leaving the infection undetected.
