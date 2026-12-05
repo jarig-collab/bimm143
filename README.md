@@ -9,7 +9,7 @@ This repo is for my UCSD bioinformatics class.
 - [Class 3:
 - [Class 4: Data Analysis with R](Class04/Class4.md)
 - [Class 5: Data Visualization with ggplot](Class05/Class05.md)
-- [Class 6: Writing your own R functions](Class06%20+%2008/Class06HW/Class06.md)
+- [Class 6: Writing your own R functions](Class06%20+%2008/Class06.md)
 - [Class 7: Intro to Machine Learning](Class07/Class07.html)
 - [Class 8: Machine Learning Mini Project](Class06%20+%2008/Class08/Class08.md)
 - [Class 9:
