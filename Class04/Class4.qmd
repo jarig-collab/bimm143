@@ -1,0 +1,14 @@
+---
+title: "Class 4"
+author: Joaquin Jalova Arig
+format: gfm
+editor: visual
+---
+
+```{r}
+# Class 4 my first R script
+x <- 1:50
+plot (x)
+plot (x, sin(x))
+plot (x, sin(x), type = "l", col="magenta", lwd=3)
+```
