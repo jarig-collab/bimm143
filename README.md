@@ -4,6 +4,7 @@ Bioinformatics Lab
 This repo is for my UCSD bioinformatics class. 
 
 ## Class reports
+
 - [Class 1: Introduction to Bioinformatics](Lab1.pdf)
 - [Class 2: Sequence Alignment](Lab2.pdf)
 - [Class 3: Database Searching](Lab3.pdf)
@@ -22,4 +23,3 @@ This repo is for my UCSD bioinformatics class.
 - [Class 16: Analyzing sequencing data in the cloud] No associated markdown file
 - [Class 17: Genome Informatics](Class17/Lab_Class_17/Class17.md)
 - [Class 19: Pertussis Mini-Project](Class19/Class_19/Class19.md)
-- [Find a Gene Project, Part 1:
