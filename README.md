@@ -4,9 +4,6 @@ Bioinformatics Lab
 This repo is for my UCSD bioinformatics class. 
 
 ## Class reports
-- [Class 1:
-- [Class 2:
-- [Class 3:
 - [Class 4: Data Analysis with R](Class04/Class4.md)
 - [Class 5: Data Visualization with ggplot](Class05/Class05.md)
 - [Class 6: Writing your own R functions](Class06_08/Class06.md)
@@ -22,4 +19,3 @@ This repo is for my UCSD bioinformatics class.
 - [Class 16: Analyzing sequencing data in the cloud] No associated markdown file
 - [Class 17: Genome Informatics](Class17/Lab_Class_17/Class17.md)
 - [Class 19: Pertussis Mini-Project](Class19/Class_19/Class19.md)
-- [Find a Gene Project, Part 1:
