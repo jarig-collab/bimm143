@@ -1,0 +1,87 @@
+---
+title: "Class15"
+format: gfm
+editor: visual
+author: "Joaquin Jalova Arig"
+---
+
+> > **Q1.** What does the star character accomplish in gunzip \*.faa.gz command here? Ask Barry, or your class neighbor, if you are not sure!
+
+Wildcard, matches anything
+
+> > **Q2.** How many sequences are in this mouse.1.protein.faa file? Hint: Try using grep to figure this out…
+
+57055
+
+> > **Q3.** What happens if you run the above head command without the \> mm-first.fa part?
+
+Lines will be printed on the screen
+
+> > **Q4.** What happens if you were to use two ‘\>’ symbols (i.e. \>\> mm-first.fa)?
+
+It will be saved as mm-first.fa without the output being printed
+
+> > **Q5.** How would you determine how many sequences are in the mm-second.fa file?
+
+grep -c "\^\>" mm-second.fa
+
+> > **Q6.** From reading your results into R how many alignments did we generate statistics for in total?
+
+```{r}
+res <- read.delim("mm-second.x.zebrafish.tsv", header = FALSE)
+
+# Set the colnames
+colnames(res) <- c("qseqid", "sseqid", "pident",
+                   "length", "mismatch", "gapopen",
+                   "qstart", "qend", "sstart",
+                   "send", "evalue", "bitscore")
+
+head(res)
+```
+
+```{r}
+nrow(res)
+```
+
+> > **Q7.** Using the ggplot2 package make a histogram of the bitscore values. What do you notice here? Recall that larger bitscores are better. What are the 6 number summary statistics of these bitscore values?
+
+```{r}
+library(ggplot2)
+
+ggplot(res, aes(bitscore)) +
+  geom_histogram(bins = 20)
+```
+
+```{r}
+# 6-number summary
+summary(res$bitscore)
+```
+
+> > **Q8.** From a new plot determine if there is a straightforward relationship between percent identity (pident) and bitscore (bitscore) for the alignments we generated (i.e. a plot of pident vs bitscore)?
+
+Bitscores are only somewhat related to pident; they take into account not only the percent identity but also the length of the alignment.
+
+```{r}
+ggplot(res, aes(pident, bitscore)) +
+  geom_point(alpha = 0.09)
+```
+
+> > **Q9.** Finally, generate the following plot with associated trend line?
+
+Hint: The “alignment length” is in the length column. You could also estimate it from qend - qstart; why are these two not quite the same?
+
+```{r}
+ggplot(res, aes(pident * length, bitscore)) +
+  geom_point(alpha = 0.1) +
+  geom_smooth(method="lm", col="red") +
+  labs(x = "Percent Identity * Alignment Length", y = "Bit Score")
+```
+
+```{r}
+ggplot(res, aes(pident * length, -log(evalue))) +
+  geom_point(alpha = 0.1) +
+  geom_smooth(method = "lm", color = "red") +
+  labs(x = "Percent Identity * Alignment Length", y = "-log(E-value)")
+```
+
+e-values are typically small numbers, more so for good e-values (e.g., 1e-150). On a normal axis they’d all be squashed together near zero and look the same. Taking the log "scales" them across orders of magnitude, and the minus sign flips the direction so that higher means better, the same as bitscore.
