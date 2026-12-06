@@ -1,6 +1,6 @@
 ---
 title: "Class10: Candy Mini-Project"
-format: pdf
+format: gfm
 editor: visual
 author: Joaquin Jalova Arig
 toc: TRUE
@@ -25,13 +25,13 @@ head(candy)
 
 The dataset includes all sorts of information about different kinds of candy. For example, is a candy chocolaty? Does it have nougat? How does its cost compare to other candies? How many people prefer one candy over another?
 
->**Q1.** How many different candy types are in this dataset?
+> **Q1.** How many different candy types are in this dataset?
 
 ```{r}
 nrow(candy)
 ```
 
->**Q2.** How many fruity candy types are in the dataset?
+> **Q2.** How many fruity candy types are in the dataset?
 
 ```{r}
 sum(candy$fruity)
@@ -41,7 +41,7 @@ sum(candy$fruity)
 
 One of the most interesting variables in the dataset is `winpercent`. For a given candy this value is the percentage of people who prefer this candy over another randomly chosen candy from the dataset (what 538 term a matchup). Higher values indicate a more popular candy.
 
->**Q3.** What is your favorite candy (other than Twix) in the dataset and what is it’s winpercent value?
+> **Q3.** What is your favorite candy (other than Twix) in the dataset and what is it’s winpercent value?
 
 A: I like milk duds. Based on the dplyr package below, the winpercent value is 55.06%
 
@@ -53,7 +53,7 @@ candy |>
   select(winpercent)
 ```
 
->**Q4.** What is the winpercent value for “Kit Kat”?
+> **Q4.** What is the winpercent value for “Kit Kat”?
 
 ```{r}
 candy |> 
@@ -61,7 +61,7 @@ candy |>
   select(winpercent)
 ```
 
->**Q5.** What is the winpercent value for “Tootsie Roll Snack Bars”?
+> **Q5.** What is the winpercent value for “Tootsie Roll Snack Bars”?
 
 ```{r}
 candy |> 
@@ -76,11 +76,11 @@ library("skimr")
 skim(candy)
 ```
 
->**Q6.** Is there any variable/column that looks to be on a different scale to the majority of the other columns in the dataset?
+> **Q6.** Is there any variable/column that looks to be on a different scale to the majority of the other columns in the dataset?
 
-A: Yes, winpercent appears to be on a different scale, which is notably higher in magnitude compared to the other column variables in the dataset. 
+A: Yes, winpercent appears to be on a different scale, which is notably higher in magnitude compared to the other column variables in the dataset.
 
->**Q7.** What do you think a zero and one represent for the candy$chocolate column?
+> **Q7.** What do you think a zero and one represent for the candy\$chocolate column?
 
 A: The 1s and 0s represent a binary where 1=TRUE, 0=FALSE. In other words, 1 if a candy contains chocolate and 0 if it does not.
 
@@ -96,7 +96,7 @@ A good place to start any exploratory analysis is with a histogram. You can do t
 library(ggplot2)
 ```
 
->**Q8.** Plot a histogram of winpercent values using both base R and ggplot2.
+> **Q8.** Plot a histogram of winpercent values using both base R and ggplot2.
 
 ```{r}
 # base R
@@ -108,13 +108,13 @@ ggplot(candy, aes(winpercent,)) +
   geom_histogram(bins=7)
 ```
 
->**Q9.** Is the distribution of winpercent values symmetrical?
+> **Q9.** Is the distribution of winpercent values symmetrical?
 
 A: No, based on the histograms in Q8, the distributions are skewed right.
 
->**Q10.** Is the center of the distribution above or below 50%?
+> **Q10.** Is the center of the distribution above or below 50%?
 
-A: Based on the code below, the distribution is slighlty below 50% at 47.83%. Since mean > median, the distribution is skewed right.
+A: Based on the code below, the distribution is slighlty below 50% at 47.83%. Since mean \> median, the distribution is skewed right.
 
 ```{r}
 median(candy$winpercent)
@@ -124,7 +124,7 @@ mean(candy$winpercent)
 summary(candy$winpercent)
 ```
 
->**Q11.** On average is chocolate candy higher or lower ranked than fruit candy?
+> **Q11.** On average is chocolate candy higher or lower ranked than fruit candy?
 
 ```{r}
 choc.win  <- candy$winpercent[as.logical(candy$chocolate)]
@@ -134,9 +134,9 @@ mean(choc.win)
 mean(fruit.win)
 ```
 
->**Q12.** Is this difference statistically significant?
+> **Q12.** Is this difference statistically significant?
 
-Yes, the p-value is << 0.05
+Yes, the p-value is \<\< 0.05
 
 ```{r}
 t.test(choc.win, fruit.win)
@@ -146,23 +146,25 @@ t.test(choc.win, fruit.win)
 
 Let’s use the base R `order()` function together with `head()` to sort the whole dataset by a variable/column of interest. Or if you have been getting into the tidyverse and the dplyr package you can use the `arrange()` function together with `head()` to do the same thing and answer the following questions:
 
->**Q13.** What are the five least liked candy types in this set?
+> **Q13.** What are the five least liked candy types in this set?
 
 A: Nik L Nip, Boston Baked Beans, Chiclets, Super Bubble, Jawbusters
 
 ```{r}
 candy |> arrange(winpercent) |> head(5)
 ```
->**Q14.** What are the top 5 all time favorite candy types out of this set
+
+> **Q14.** What are the top 5 all time favorite candy types out of this set
 
 A: Reese's Peanut Butter cup, Reese's Miniatures, Twix, Kit Kat, Snickers
 
 ```{r}
 candy |> arrange(desc(winpercent)) |> head(5)
 ```
+
 To examine more of the dataset in this vain we can make a barplot to visualize the overall rankings. As always we will use an iterative approach to building a useful visualization by getting a rough starting plot and then refining and adding useful details in a stepwise process.
 
->**Q15.** Make a first barplot of candy ranking based on winpercent values.
+> **Q15.** Make a first barplot of candy ranking based on winpercent values.
 
 ```{r}
 ggplot(candy) + 
@@ -170,13 +172,14 @@ ggplot(candy) +
   geom_col()
 ```
 
->**Q16.** This is quite ugly, use the reorder() function to get the bars sorted by winpercent?
+> **Q16.** This is quite ugly, use the reorder() function to get the bars sorted by winpercent?
 
 ```{r}
 ggplot(candy) +
   aes(winpercent, reorder(rownames(candy), winpercent)) +
   geom_col()
 ```
+
 ### Time to add some useful color
 
 ```{r}
@@ -195,13 +198,14 @@ ggplot(candy) +
   geom_col(fill=my_cols) +
   ylab("")
 ```
+
 Now, for the first time, using this plot we can answer questions like:
 
->**Q17.** What is the worst ranked chocolate candy?
+> **Q17.** What is the worst ranked chocolate candy?
 
 A: Sixlets
 
->**Q18.** What is the best ranked fruity candy?
+> **Q18.** What is the best ranked fruity candy?
 
 A: Starburst
 
@@ -221,7 +225,7 @@ ggplot(candy) +
   geom_text_repel(col=my_cols, size=3.3, max.overlaps = 5)
 ```
 
->**Q19.** Which candy type is the highest ranked in terms of winpercent for the least money - i.e. offers the most bang for your buck?
+> **Q19.** Which candy type is the highest ranked in terms of winpercent for the least money - i.e. offers the most bang for your buck?
 
 A: Reese's miniatures offers the most bang for buck with the second highest winpercent and a relatively low pricepercent.
 
@@ -230,7 +234,7 @@ ord <- order(candy$winpercent, decreasing = TRUE)
 head( candy[ord,c(11,12)], n=5 )
 ```
 
->**Q20.** What are the top 5 most expensive candy types in the dataset and of these which is the least popular?
+> **Q20.** What are the top 5 most expensive candy types in the dataset and of these which is the least popular?
 
 A: Nik L Nip, Nestle Smarties, Ring pop, Hershey's Krackel, Hershey's Milk Chocolate; Among these, Nik L Nip is the least popular.
 
@@ -246,9 +250,9 @@ candy |>
   head(n=5)
 ```
 
-### [OPTIONAL]
+### \[OPTIONAL\]
 
->**Q21.** Make a barplot again with `geom_col()` this time using pricepercent and then improve this step by step, first ordering the x-axis by value and finally making a so called “dot chat” or “lollipop” chart by swapping `geom_col()` for `geom_point()` + `geom_segment().`
+> **Q21.** Make a barplot again with `geom_col()` this time using pricepercent and then improve this step by step, first ordering the x-axis by value and finally making a so called “dot chat” or “lollipop” chart by swapping `geom_col()` for `geom_point()` + `geom_segment().`
 
 ```{r}
 # Make a lollipop chart of pricepercent
@@ -273,11 +277,11 @@ cij <- cor(candy)
 corrplot(cij)
 ```
 
->**Q22.** Examining this plot what two variables are anti-correlated (i.e. have minus values)?
+> **Q22.** Examining this plot what two variables are anti-correlated (i.e. have minus values)?
 
 A: Based on the plot, fruity and chocolate are the most anti-correlated, followed by pluribus and bar.
 
->**Q23.** Use your corrplot result to make a prediction: which variables do you expect will have the largest contributions (i.e. loadings) to PC1 (i.e., drive the most separation between candies along the first principal component)?
+> **Q23.** Use your corrplot result to make a prediction: which variables do you expect will have the largest contributions (i.e. loadings) to PC1 (i.e., drive the most separation between candies along the first principal component)?
 
 ## 7. Principal Component Analysis
 
@@ -293,10 +297,12 @@ Now we can plot our main PCA score plot of PC1 vs PC2.
 ```{r}
 plot(pca$x[,1:2])
 ```
+
 ```{r}
 # We can change the plotting character and add some color:
 plot(pca$x[,1:2], col=my_cols, pch=16)
 ```
+
 We can make a much nicer plot with the **ggplot2** package but it is important to note that ggplot works best when you supply an input data.frame that includes a separate column for each of the aesthetics you would like displayed in your final plot. To accomplish this we make a new data.frame here that contains our PCA results with all the rest of our candy data. We will then use this for making plots below:
 
 ```{r}
@@ -324,6 +330,7 @@ p + geom_text_repel(size=3.3, col=my_cols, max.overlaps = 7)  +
        subtitle="Colored by type: chocolate bar (dark brown), chocolate other (light brown), fruity (red), other (black)",
        caption="Data from 538")
 ```
+
 Let’s finish by taking a quick look at PCA our loadings. Do these make sense to you? Notice the opposite effects of `chocolate` and `fruity` and the similar effects of `chocolate` and `bar` (i.e. we already know they are correlated).
 
 ```{r}
@@ -332,12 +339,12 @@ ggplot(pca$rotation) +
   geom_col()
 ```
 
->**Q24.** Complete the code to generate the loadings plot above. What original variables are picked up strongly by PC1 in the positive direction? Do these make sense to you? Where did you see this relationship highlighted previously?
+> **Q24.** Complete the code to generate the loadings plot above. What original variables are picked up strongly by PC1 in the positive direction? Do these make sense to you? Where did you see this relationship highlighted previously?
 
 A: PC1 picked up fruity, pluribus, and hard in the positive direction, while chocolate, bar, etc. are in the negative direction. This makes sense because candies tend to be either chocolate or fruity but rarely both, which is reflected by the robust differences between chocolate and fruity. We saw this in the pairwise correlation plot in Q22 where fruity and chocolate were the most anti-correlated.
 
 ## 8. Summary
 
->Q25. Based on your exploratory analysis, correlation findings, and PCA results, what combination of characteristics appears to make a “winning” candy? How do these different analyses (visualization, correlation, PCA) support or complement each other in reaching this conclusion?
+> Q25. Based on your exploratory analysis, correlation findings, and PCA results, what combination of characteristics appears to make a “winning” candy? How do these different analyses (visualization, correlation, PCA) support or complement each other in reaching this conclusion?
 
-A: From the analyswes we performed above, a winning candy appears to be either chocolate or fruity, but rarely both. PCA shows that "chocolate" and "fruity" are picked up strongly in opposite directions, clearly separated in the PCA space plot, and are anti-correlated in the correlation plot. On top of these categories, those with lower price points appear to be more popular among consumers, which is why sixlets despite being a chocolate candy, performed poorly in this survey. Overall, because we consume candy to satisfy our sweet cravings, there is no surprise that candy chocolate and candy bars are the most preferred relative to fruity candies *(p<<0.05)*. 
+A: From the analyswes we performed above, a winning candy appears to be either chocolate or fruity, but rarely both. PCA shows that "chocolate" and "fruity" are picked up strongly in opposite directions, clearly separated in the PCA space plot, and are anti-correlated in the correlation plot. On top of these categories, those with lower price points appear to be more popular among consumers, which is why sixlets despite being a chocolate candy, performed poorly in this survey. Overall, because we consume candy to satisfy our sweet cravings, there is no surprise that candy chocolate and candy bars are the most preferred relative to fruity candies *(p\<\<0.05)*.
