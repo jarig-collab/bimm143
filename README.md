@@ -3,7 +3,7 @@ Bioinformatics Lab
 
 This repo is for my UCSD bioinformatics class. 
 
-There are no associated markdown files for Classes 1-3 (only PDFs), and for Classes 14 and 16
+There are no associated markdown files for Classes 1-3 (only PDFs), and for Classes 14 and 16.
 
 ## Class reports
 
