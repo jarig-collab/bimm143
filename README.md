@@ -4,9 +4,9 @@ Bioinformatics Lab
 This repo is for my UCSD bioinformatics class. 
 
 ## Class reports
-- [Class 1:
-- [Class 2:
-- [Class 3:
+- [Class 1: Introduction to Bioinformatics](Lab1.pdf)
+- [Class 2: Sequence Alignment](Lab2.pdf)
+- [Class 3: Database Searching](Lab3.pdf)
 - [Class 4: Data Analysis with R](Class04/Class4.md)
 - [Class 5: Data Visualization with ggplot](Class05/Class05.md)
 - [Class 6: Writing your own R functions](Class06_08/Class06.md)
