@@ -17,9 +17,9 @@ This repo is for my UCSD bioinformatics class.
 - [Class 10: Candy Mini Project](Class10_Candy/Class10_Candy.md)
 - [Class 11: AlphaFold](Class11/Class11_AlphaFold.md)
 - [Class 12, 13: Transcriptomics and Analysis of RNA-Seq data](Class12/Class12_DESeq.md)
-- [Class 14:
-- [Class 15:
-- [Class 16:
+- [Class 14: Hands-on with Git and GitHub] No associated markdown file
+- [Class 15: Essential UNIX for Bioinformatics](Class15/Class15.md)
+- [Class 16: Analyzing sequencing data in the cloud] No associated markdown file
 - [Class 17:
 - [Class 18:
 - [Find a Gene Project, Part 1:
