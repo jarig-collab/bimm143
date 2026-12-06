@@ -20,6 +20,6 @@ This repo is for my UCSD bioinformatics class.
 - [Class 14: Hands-on with Git and GitHub] No associated markdown file
 - [Class 15: Essential UNIX for Bioinformatics](Class15/Class15.md)
 - [Class 16: Analyzing sequencing data in the cloud] No associated markdown file
-- [Class 17:
+- [Class 17: Genome informatics](
 - [Class 18:
 - [Find a Gene Project, Part 1:
