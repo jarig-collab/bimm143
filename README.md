@@ -16,7 +16,7 @@ This repo is for my UCSD bioinformatics class.
 - [Class 9: Structural Bioinformatics, Part 2](Class09/Class9_Part2.md)
 - [Class 10: Candy Mini Project](Class10_Candy/Class10_Candy.md)
 - [Class 11: AlphaFold](Class11/Class11_AlphaFold.md)
-- [Class 12:
+- [Class 12: Transcriptomics and the analysis of RNA-Seq data](Class12/Class12_DESeq.md)
 - [Class 13:
 - [Class 14:
 - [Class 15:
